@@ -1,0 +1,405 @@
+{
+"commands": [
+{
+"command": "parameters.add",
+"params": {
+"name": "A",
+"expression": "27.15 mm",
+"comment": "Armlaenge ab Schnittpunkt der Fussmitten"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "tongue",
+"expression": "8 mm"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "gap",
+"expression": "0.2 mm"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "tief",
+"expression": "10 mm",
+"comment": "ab hier ist die Rinne fuer die Eckverdrahtung 1 mm tiefer"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "YZ",
+"offset": "-A",
+"name": "Arm1_Querschnitt"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+-10,
+0
+],
+[
+10,
+0
+],
+[
+10,
+1.6
+],
+[
+9.081,
+2.519
+],
+[
+8.374,
+1.812
+],
+[
+1.02,
+9.166
+],
+[
+1.727,
+9.873
+],
+[
+0.808,
+10.792
+],
+[
+-1.2,
+10.792
+],
+[
+-1.2,
+2
+],
+[
+-10,
+2
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"distance": "A + 10",
+"name": "Arm1",
+"body_name": "Ecke"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XZ",
+"offset": "-A",
+"name": "Arm2_Querschnitt"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+-10,
+0
+],
+[
+10,
+0
+],
+[
+10,
+-1.6
+],
+[
+9.081,
+-2.519
+],
+[
+8.374,
+-1.812
+],
+[
+1.02,
+-9.166
+],
+[
+1.727,
+-9.873
+],
+[
+0.808,
+-10.792
+],
+[
+-1.2,
+-10.792
+],
+[
+-1.2,
+-2
+],
+[
+-10,
+-2
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"distance": "A + 10",
+"name": "Arm2",
+"body_name": "Ecke_Arm2"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": -1,
+"name": "Gehrung1"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+-10.5,
+-10.5
+],
+[
+10.5,
+-10.5
+],
+[
+10.5,
+10.5
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"distance": 14,
+"operation": "cut",
+"targets": [
+"Ecke"
+],
+"name": "Gehrung_Arm1"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": -1,
+"name": "Gehrung2"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+-10.5,
+-10.5
+],
+[
+-10.5,
+10.5
+],
+[
+10.5,
+10.5
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"distance": 14,
+"operation": "cut",
+"targets": [
+"Ecke_Arm2"
+],
+"name": "Gehrung_Arm2"
+}
+},
+{
+"command": "solid.combine",
+"params": {
+"target": "Ecke",
+"tools": [
+"Ecke_Arm2"
+],
+"operation": "join",
+"name": "Vereinen"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "YZ",
+"offset": "-A + tief",
+"name": "Rinne1"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+8.374,
+1.812
+],
+[
+1.02,
+9.166
+],
+[
+0.313,
+8.459
+],
+[
+7.667,
+1.105
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"distance": "A + 10 - tief",
+"operation": "cut",
+"targets": [
+"Ecke"
+],
+"name": "Rinne_Arm1"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XZ",
+"offset": "-A + tief",
+"name": "Rinne2"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+8.374,
+-1.812
+],
+[
+1.02,
+-9.166
+],
+[
+0.313,
+-8.459
+],
+[
+7.667,
+-1.105
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"distance": "A + 10 - tief",
+"operation": "cut",
+"targets": [
+"Ecke"
+],
+"name": "Rinne_Arm2"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"length": "tongue + 2*gap",
+"width": "3 + 2*gap",
+"height": "3 + 2*gap",
+"corner": [
+"-A",
+"-gap",
+"2 - gap"
+],
+"operation": "cut",
+"targets": [
+"Ecke"
+],
+"name": "Tasche1"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"length": "3 + 2*gap",
+"width": "tongue + 2*gap",
+"height": "3 + 2*gap",
+"corner": [
+"-gap",
+"-A",
+"2 - gap"
+],
+"operation": "cut",
+"targets": [
+"Ecke"
+],
+"name": "Tasche2"
+}
+}
+]
+}

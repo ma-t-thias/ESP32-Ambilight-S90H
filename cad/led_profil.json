@@ -1,0 +1,13 @@
+{"commands":[
+ {"command":"parameters.add","params":{"name":"L","expression":"216.667 mm","comment":"Laenge: oben/unten 216.667 (6 Stueck = 1300 mm), links/rechts 175 (4 Stueck = 700 mm)"}},
+ {"command":"parameters.add","params":{"name":"tongue","expression":"8 mm","comment":"halbe Laenge des Steckstifts (Tasche je Ende)"}},
+ {"command":"parameters.add","params":{"name":"gap","expression":"0.2 mm","comment":"Spiel je Seite fuer den Steckstift"}},
+ {"command":"sketch.create","params":{"plane":"YZ","name":"ProfilQuerschnitt"}},
+ {"command":"sketch.line","params":{"points":[[-10,0],[10,0],[10,1.6],[9.081,2.519],[8.374,1.812],[1.02,9.166],[1.727,9.873],[0.808,10.792],[-1.2,10.792],[-1.2,2],[-10,2]],"closed":true}},
+ {"command":"sketch.finish","params":{}},
+ {"command":"solid.extrude","params":{"distance":"L","name":"Profil","body_name":"LED_Profil"}},
+ {"command":"solid.box","params":{"length":"tongue + 2*gap","width":"3 + 2*gap","height":"3 + 2*gap","corner":[0,"-gap","2 - gap"],"operation":"cut","targets":["LED_Profil"],"name":"Tasche"}},
+ {"command":"solid.fillet","params":{"edges":[[100,-10,2],[100,10,1.6]],"radius":1.2,"name":"Rundung_Fuss"}},
+ {"command":"solid.fillet","params":{"edges":[[100,0.808,10.792],[100,-1.2,10.792]],"radius":0.8,"name":"Rundung_Kamm"}},
+ {"command":"solid.box","params":{"length":"tongue + 2*gap","width":"3 + 2*gap","height":"3 + 2*gap","corner":["L - tongue - 2*gap","-gap","2 - gap"],"operation":"cut","targets":["LED_Profil"],"name":"Tasche_Ende"}}
+]}
