@@ -23,8 +23,9 @@ Matthias bestellt selbst. Preise sind **ungeprüfte Richtwerte** (Dezember 2026)
 | 1 | Elko 1000 µF / 10 V | am Streifen-Anfang | 1 € |
 | 1 | Kondensator 100 nF | am 74AHCT125 | – |
 | 1 | Lochrasterplatine ca. 50 × 30 mm | für Pegelwandler & Co. | 1 € |
-| 4 | Wago 221-413 (oder 221-415) | Verteiler +5 V / GND | 4 € |
-| 2 | JST-SM-Stecker 3-polig (Paar) | Streifen abnehmbar | 2 € |
+| 4 | Wago 221-415 (5-polig) | Verteiler +5 V / GND: am +5 V hängen 6 Leiter (Eingang, 3 Einspeisungen, ESP, Pi), also je 2 Klemmen gebrückt | 5 € |
+| 1 | JST-SM-Stecker 3-polig (Paar) | Datenleitung abnehmbar | 1 € |
+| 3 | XT30-Stecker (Paar) | Einspeisungen abnehmbar (JST-SM ist für 1,5 mm² zu klein) | 3 € |
 | 5 m | Litze 1,5 mm² rot/schwarz | Einspeisung | 6 € |
 | 2 m | Litze 0,5 mm² (3 Farben) | Daten, Ecken, Pi | 3 € |
 | – | Dupont-Buchsen 2-polig | Strom für den Pi Zero | – |

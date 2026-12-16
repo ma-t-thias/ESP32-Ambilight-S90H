@@ -127,7 +127,7 @@ void setup() {
   settings::begin(state);
   Serial.printf("Geraetepasswort fuer die Weboberflaeche: %s\n", settings::devicePassword().c_str());
 
-  FastLED.addLeds<WS2812B, LED_PIN, LED_COLOR_ORDER>(leds, LED_COUNT).setCorrection(TypicalLEDStrip);
+  FastLED.addLeds<WS2812B, LED_PIN, LED_COLOR_ORDER>(leds, LED_COUNT).setCorrection(UncorrectedColor);  // HyperHDR kalibriert selbst; Hintergrundlicht-Stuetzwerte sind unkorrigiert gerechnet
   applyPowerLimit();
   FastLED.setBrightness(0);
   FastLED.clear(true);

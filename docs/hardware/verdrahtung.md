@@ -46,11 +46,12 @@ Ein dünner 5-V-Streifen verliert über die Länge Spannung. Ohne Einspeisung wi
 - Nur ein **geschlossenes** Tischnetzteil mit CE-Zeichen verwenden. Keine offenen Schaltnetzteile mit 230-V-Klemmen hinter dem Fernseher.
 - Sicherung direkt nach der Hohlbuchse, bevor sich die Leitungen verzweigen.
 - Leitungen für die Einspeisung mindestens 1,5 mm² (bzw. AWG 16).
-- Strombegrenzung in der Weboberfläche (Einstellungen → Stromgrenze) nicht über 85 % des Netzteilstroms stellen, abzüglich ca. 1 A für Pi und ESP. Bei 10 A also höchstens 8000 mA.
-- Beim Flashen per USB darf das Netzteil angeschlossen bleiben. Die Diode verhindert die Rückspeisung in den PC.
+- Strombegrenzung in der Weboberfläche (Einstellungen → Stromgrenze): 85 % des Netzteilstroms minus ca. 1 A für Pi, Grabber und ESP. Bei 10 A also höchstens 7500 mA, ab Werk 6500 mA. Am fertigen Aufbau mit „Hintergrundlicht“ bei 100 % den Strom nachmessen.
+- **Zum Flashen per USB das Netzteil abziehen.** Die 1N5819 schützt nur das Netzteil vor dem USB-Strom. Ob das DevKitC-1 selbst verhindert, dass das Netzteil über den 5V-Pin in den PC speist, ist noch nicht am Schaltplan geprüft. Bis dahin lieber ohne Netzteil flashen oder später per WLAN updaten.
 
 ## Steckverbindungen
 
-- Streifen: JST-SM 3-polig an Daten und Einspeisung 1, so lässt sich das Gehäuse abnehmen.
+- Streifen-Daten: JST-SM 3-polig (Daten + GND als Bezug), so lässt sich das Gehäuse abnehmen.
+- Einspeisungen: JST-SM nimmt keine 1,5 mm² auf und ist nur für ca. 3 A gedacht. Strom deshalb über XT30-Stecker (bis 15 A) oder direkt in die Wago-Klemmen.
 - Ecken: kurze Litzen (0,5 mm² für Daten, 1,0 mm² für +5 V/GND) zwischen den Streifenstücken angelötet, unter dem Eckstück.
 - Im Gehäuse: Wago 221 als Verteiler, Lochrasterplatine für Pegelwandler, Diode, Kondensatoren.

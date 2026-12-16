@@ -505,9 +505,9 @@ const LICENSE = {
 };
 
 // ---------- Schnittstelle ----------
-const demoState = {fxm:33554431,on:true,wled:false,night:true,nFrom:1320,nTo:420,nBri:13,nActive:false,time:'21:47',bri:200,fx:24,pal:0,spd:120,int:255,c1:'#ff7800',c2:'#0050ff',ma:8000,sync:true,matterAvail:true,matter:true,matterPaired:false,matterCode:'34970112332',live:false,liveSrc:''};
+const demoState = {fxm:33554431,on:true,wled:false,night:true,nFrom:1320,nTo:420,nBri:13,nActive:false,time:'21:47',bri:200,fx:24,pal:0,spd:120,int:255,c1:'#ff7800',c2:'#0050ff',ma:6500,sync:true,matterAvail:true,matter:true,matterPaired:false,matterCode:'34970112332',live:false,liveSrc:''};
 const demoInfo = {effects:['Einfarbig','Regenbogen','Farbverlauf','Palette','Atmen','Farbwischer','Theater-Jagd','Komet','Scanner','Funkeln','Konfetti','Feuer','Jonglieren','Wellen','Sinus','Farbwechsel','Nordlicht','Plasma','Meteorregen','Regentropfen','Herzschlag','Kerze','Lichtwelle','Ozean','Hintergrundlicht'],
- palettes:['Regenbogen','Party','Ozean','Lava','Wald','Wolken','Hitze','Eigene Farben'],leds:240,layout:[42,78,42,78],fw:'V0.1.0 (1a2b3c4)',board:'C6DK',sn:'AL-2026-0001',stLast:1,stTime:1794550000,fwMax:3932160,maMax:9000,host:'ambilight',ssid:'MST',ip:'192.168.178.57',rssi:-58,reset:'Einschalten',drops:0,dropReason:''};
+ palettes:['Regenbogen','Party','Ozean','Lava','Wald','Wolken','Hitze','Eigene Farben'],leds:240,layout:[42,78,42,78],fw:'V0.1.0 (1a2b3c4)',board:'C6DK',sn:'AL-2026-0001',stLast:1,stTime:1794550000,fwMax:3932160,maMax:7500,host:'ambilight',ssid:'MST',ip:'192.168.178.57',rssi:-58,reset:'Einschalten',drops:0,dropReason:''};
 // Nach 4 s abbrechen, damit „Keine Verbindung“ schnell erscheint (z. B. während das Ambilight neu startet)
 const to = () => window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined;
 const api = DEMO ? {
@@ -574,7 +574,7 @@ function build(){
  const fxmBox=$('fxm');
  [['Alle einschalten',1],['Alle aus bis auf den aktuellen',0]].forEach(([t,all])=>{ const b=document.createElement('button'); b.type='button'; b.className='li btn'+(all?' tint':''); b.textContent=t;
   b.onclick=()=>send({fxm:all?(2**info.effects.length-1):(2**st.fx)}); fxmBox.appendChild(b); });
- info.effects.forEach((name,i)=>{ const r=document.createElement('div'); r.className='li'; r.innerHTML=`<span>${name}</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="${name} beim Wischen"></button>`;
+ info.effects.forEach((name,i)=>{ const r=document.createElement('div'); r.className='li'; r.innerHTML=`<span>${name}</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="${name} für die BOOT-Taste"></button>`;
   r.querySelector('button').onclick=()=>{ const all=2**info.effects.length-1, cur=st.fxm??all, nxt=cur^(2**i); if(nxt&all) send({fxm:nxt}); }; fxmBox.appendChild(r); });
  [['Aus',0],['5 %',13],['15 %',38],['30 %',77]].forEach(([t,v])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=()=>send({nBri:v}); $('nBri').appendChild(b); });
  $('ma').max=info.maMax;
@@ -617,7 +617,7 @@ function render(){
  $('sync').setAttribute('aria-checked',st.sync); $('wled').setAttribute('aria-checked',!!st.wled);
  if(document.activeElement!==$('ma')) $('ma').value=st.ma;
  const full=info.leds*60, pct=Math.min(100,Math.round(st.ma/full*100));
- $('maHint').textContent=`Etwa 85 % des Netzteilstroms, z. B. 8000 mA bei 5 V / 10 A. Vollweiß auf ${info.leds} LEDs schafft damit etwa ${pct} % Helligkeit, farbige Effekte meist die volle.`;
+ $('maHint').textContent=`Etwa 85 % des Netzteilstroms, z. B. 6500 mA bei 5 V / 10 A (Pi und ESP brauchen ca. 1 A mit). Vollweiß auf ${info.leds} LEDs schafft damit etwa ${pct} % Helligkeit, farbige Effekte meist die volle.`;
  $('mGroup').hidden=!st.matterAvail;
  const m=!!st.matter, mp=!!st.matterPaired, code=st.matterCode||'';
  $('matter').setAttribute('aria-checked',m);
@@ -674,7 +674,7 @@ $('nTo').onchange=e=>{ if(e.target.value) send({nTo:toMin(e.target.value)}); };
 // ---------- Firmware-Update: .bin aus VS Code (Ordner update) hochladen ----------
 let fwFile=null, fwBusy=false;
 const fwTag=()=>'_'+((info&&info.board)||'C6DK')+'_';
-function fwMsg(t,err){ const f=$('fwFoot'); f.textContent=t||`Die Datei erzeugt VS Code für getaggte Stände mit der Aufgabe „Update-Datei erzeugen“ im Ordner „update“; ihr Name enthält ${fwTag()}. Vor dem Hochladen fragt der Ständer am Display nach. Während des Updates den Strom nicht trennen.`; f.style.color=err?'var(--red)':''; }
+function fwMsg(t,err){ const f=$('fwFoot'); f.textContent=t||`Die Datei erzeugt VS Code für getaggte Stände mit der Aufgabe „Update-Datei erzeugen“ im Ordner „update“; ihr Name enthält ${fwTag()}. Vor dem Hochladen muss das Update mit der BOOT-Taste am Gehäuse bestätigt werden. Während des Updates den Strom nicht trennen.`; f.style.color=err?'var(--red)':''; }
 function fwProg(p){ $('fwBar').style.width=p+'%'; $('fwBarW').setAttribute('aria-valuenow',p); $('fwPct').textContent=p<100?`Übertrage … ${p} %`:'Prüfe und schreibe …'; }
 function fwDone(ok,msg){
  const restart=ok||msg.includes('startet neu');

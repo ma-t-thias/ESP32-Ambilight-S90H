@@ -311,7 +311,7 @@ void startServices() {
 #define CONFIG_IDF_FIRMWARE_CHIP_ID 0x000D  // ESP32-C6
 #endif
 String updErr;          // leer = alles gut
-bool updShown = false;  // Fortschritt laeuft auf dem Display (danach nur per Neustart weiter)
+bool updShown = false;  // Schreiben hat begonnen (danach nur per Neustart weiter)
 bool updFirst = false;  // naechster Block ist der Anfang der Datei
 bool updStarted = false;  // eine Datei kam an
 bool updOk = false;       // Update.end() erfolgreich: neue Firmware ist gesetzt
@@ -409,7 +409,7 @@ void handleSetState() {
   v = argInt("bri", 1, 255, p);        if (p) s.brightness = v;
   v = argInt("fx", 0, effects::COUNT - 1, p);
   if (p && v != s.effect) { s.effect = v; effectChanged = true; }
-  if (server.hasArg("fxm")) {  // Effekte, die beim Wischen drankommen; mindestens einer, sonst ignoriert
+  if (server.hasArg("fxm")) {  // Effekte, die bei der BOOT-Taste drankommen; mindestens einer, sonst ignoriert
     uint32_t m = (uint32_t)server.arg("fxm").toInt() & effects::validMask();
     if (m) s.fxOff = ~m & effects::validMask();
   }
@@ -460,11 +460,14 @@ void handleSaveWifi() {
   }
   settings::saveWifi(ssid, pass);
   String msg = "Gespeichert. Der Controller startet neu und verbindet sich mit " + ssid + ".";
-  // Ohne Display: das Geraetepasswort hier zeigen, aber nur wer direkt am Einrichtungs-WLAN haengt
-  if (fromSetupAp()) msg += " Geraetepasswort fuer die Weboberflaeche: " + settings::devicePassword() + " (bitte notieren).";
+  // Ohne Display: das Geraetepasswort hier zeigen, aber nur bei der allerersten Einrichtung (vorher keine
+  // WLAN-Daten gespeichert) und nur ueber das Einrichtungs-WLAN. Startet das Einrichtungs-WLAN spaeter nur,
+  // weil der Router noch hochfaehrt, bekommt ein Fremder in der Naehe so nicht das Passwort.
+  bool firstSetup = !hasCredentials && fromSetupAp();
+  if (firstSetup) msg += " Geraetepasswort fuer die Weboberflaeche: " + settings::devicePassword() + " - jetzt notieren, der Controller startet in 15 s neu.";
   server.send(200, "text/plain; charset=utf-8", msg);
   status::message("WLAN gespeichert", "Neustart...");
-  restartAt = millis() + 1500;
+  restartAt = millis() + (firstSetup ? 15000 : 1500);  // Zeit zum Notieren des Passworts
 }
 
 void handleMatterUnpair() {
@@ -485,7 +488,7 @@ void handleResetWifi() {
   restartAt = millis() + 1500;
 }
 
-// ---------- WLED-kompatible Abfrage fuer SignalRGB & Co. ----------
+// ---------- WLED-kompatible Abfrage fuer HyperHDR, Home Assistant & Co. ----------
 // Nur so viel, wie Sync-Programme zum Erkennen brauchen. Gesteuert wird dann per UDP.
 void handleWledState() {
   bool ch = false, fxCh = false;

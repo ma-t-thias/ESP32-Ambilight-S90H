@@ -41,7 +41,8 @@ In HyperHDR unter **Video capturing**:
 Unter **LED hardware → LED controller**:
 
 - Typ **WLED**, Adresse `ambilight.local` (oder die IP aus der Weboberfläche, Info).
-- HyperHDR liest die LED-Zahl (240) aus `/json/info`.
+- Die LED-Zahl ergibt sich aus dem Layout unten (78 + 78 + 42 + 42 = 240).
+- Achtung, noch zu testen: Der WLED-Treiber von HyperHDR kann beim Start und Stopp Ein/Aus und Helligkeit des Ambilights setzen. Stört das (z. B. Helligkeit springt auf 100 % oder das Ambilight bleibt danach aus), stattdessen Typ **E1.31 (udpe131)** an `ambilight.local` verwenden: Unicast, Universum 1, 170 LEDs je Universum. Das ändert nichts an den Einstellungen des Ambilights.
 - In der Weboberfläche des Ambilights unter **Einstellungen → Bildsync** muss „Bilddaten annehmen“ an sein (ab Werk an).
 
 Unter **LED hardware → LED layout** (Klassisch):
@@ -63,4 +64,4 @@ Tipp: Mit einem Testbild (z. B. links rot, rechts blau) am Zuspieler prüfen, ob
 
 - **Glättung (Smoothing):** 100–150 ms wirken ruhig, kürzer wirkt nervös.
 - **Helligkeit/Farbe:** in HyperHDR unter *Image processing* den Weißabgleich an die Wandfarbe anpassen.
-- **Ausschalten:** Kommt kein Bild (Zuspieler aus), schaltet HyperHDR ab. Nach 2,5 s ohne Daten zeigt das Ambilight wieder seinen Effekt. Wer abends mit ausgeschaltetem TV kein Licht will, schaltet das Ambilight per Weboberfläche, Apple Home oder Home Assistant aus.
+- **Ausschalten:** Kommen 2,5 s lang keine Daten, zeigt das Ambilight wieder seinen Effekt. Ob HyperHDR bei „kein Signal“ nichts oder Schwarz schickt, hängt von der Einstellung *Signal detection* ab; das am Gerät testen und hier nachtragen. Wer abends mit ausgeschaltetem TV kein Licht will, schaltet das Ambilight per Weboberfläche, Apple Home oder Home Assistant aus.

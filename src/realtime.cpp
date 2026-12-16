@@ -98,7 +98,7 @@ void handleWled(size_t len) {
 
 // ---------- Adalight ueber USB (OpenRGB "Serial LED Strip", Prismatik, Hyperion) ----------
 // Rahmen: 'A' 'd' 'a', Anzahl LEDs - 1 (High, Low), Pruefsumme High ^ Low ^ 0x55, dann R, G, B je LED.
-// Kommt ueber die USB-Datenleitungen der Sockel-Buchse (Jumper JP1) oder die USB-C-Buchse am ESP.
+// Kommt ueber die USB-C-Buchse "USB" am DevKitC-1.
 // Die Baudrate ist bei USB egal.
 LineHandler lineHandler = nullptr;
 char line[48];
@@ -155,6 +155,7 @@ void begin() {
   if (started) return;
   started = true;
   ddp.begin(PORT_DDP);
+  // Multicast nur fuer das erste Universum (LED 0..169). 240 LEDs brauchen zwei Universen: dafuer Unicast verwenden.
   e131.beginMulticast(IPAddress(239, 255, (REALTIME_E131_UNIVERSE >> 8) & 0xFF, REALTIME_E131_UNIVERSE & 0xFF), PORT_E131);
   wledUdp.begin(PORT_WLED);
   Serial.println("Echtzeit-Empfang aktiv: DDP 4048, E1.31 5568, WLED-UDP 21324");

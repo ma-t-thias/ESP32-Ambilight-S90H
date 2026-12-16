@@ -5,7 +5,7 @@
 
 namespace effects {
 
-// Namen fuer Weboberflaeche und Display (Reihenfolge = Index im LedState)
+// Namen fuer die Weboberflaeche (Reihenfolge = Index im LedState)
 extern const char *const NAMES[];
 extern const uint8_t COUNT;
 // Effekt "Hintergrundlicht" (ruhiges Weiss, Standard nach der Einrichtung)

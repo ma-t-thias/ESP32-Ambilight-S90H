@@ -58,8 +58,8 @@ Gerätepasswort vergessen? USB anschließen, im seriellen Monitor `info` eingebe
 
 Die Weboberfläche ist dieselbe wie beim Kopfhörerständer: Ein/Aus, Helligkeit, Presets, 25 Effekte mit Vorschau, Farben, Paletten, Nachtmodus, Apple Home über Matter, Home Assistant und WLED-App, Firmware-Update, Selbsttest. Neu sind:
 
-- **Hintergrundlicht** (Effekt 25, ab Werk aktiv): gleichmäßiges Weiß, „Intensität“ stellt die Farbtemperatur von 2700 K bis 6500 K ein. 6500 K ist der Normwert für Licht hinter einem Fernseher.
-- **Bildsync** (Einstellungen): Bilddaten von HyperHDR annehmen. Kommen 2,5 s lang keine Daten, läuft wieder der gewählte Effekt. Der Nachtmodus dimmt nur Effekte, nicht den Bildsync.
+- **Hintergrundlicht** (letzter Effekt, Nr. 24 in der API, ab Werk aktiv): gleichmäßiges Weiß, „Intensität“ stellt die Farbtemperatur von 2700 K bis 6500 K ein. 6500 K ist der Normwert für Licht hinter einem Fernseher.
+- **Bildsync** (Einstellungen): Bilddaten von HyperHDR annehmen. Kommen 2,5 s lang keine Daten, läuft wieder der gewählte Effekt (wie sich HyperHDR bei „kein Signal“ verhält, ist noch am Gerät zu testen, siehe [docs/hyperhdr.md](docs/hyperhdr.md)). Der Nachtmodus dimmt nur Effekte, nicht den Bildsync.
 - **BOOT-Taste** am Gehäuse: kurz = einschalten bzw. nächster Effekt, 5 s = WLAN neu einrichten, 10 s = Werkseinstellungen. Bei einem Firmware-Update aus dem Browser bestätigt ein kurzer Druck das Update (Status-LED blinkt gelb).
 
 ### Status-LED

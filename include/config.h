@@ -25,13 +25,15 @@
 #define LED_COUNT (LEDS_LEFT + LEDS_TOP + LEDS_RIGHT + LEDS_BOTTOM)  // 240
 
 // Strombegrenzung fuer den Streifen in mA (WLED nennt das "ABL").
-// Faustregel: ca. 85 % des Netzteil-Nennstroms, abzueglich ~300 mA fuer den ESP.
-//   5 V / 10 A-Netzteil -> 8000
+// Faustregel: ca. 85 % des Netzteil-Nennstroms, abzueglich ca. 1 A fuer Pi Zero 2 W, Grabber und ESP.
+//   5 V / 10 A-Netzteil -> hoechstens 7500, ab Werk mit Reserve 6500.
+// FastLED rechnet fuer Vollweiss mit ca. 47 mA je LED (240 LEDs = ca. 11 A). Am fertigen Aufbau
+// mit dem Effekt "Hintergrundlicht" bei 100 % nachmessen.
 // Bei Bildsync ist der Streifen im Mittel nur zu 20-40 % ausgesteuert; die Grenze greift
 // vor allem bei hellen weissen Szenen und beim Effekt "Hintergrundlicht".
 // Ueber die Weboberflaeche laesst sich der Wert spaeter anpassen; dies ist der Startwert.
-#define LED_MAX_MILLIAMPS_DEFAULT 8000
-#define LED_MAX_MILLIAMPS_LIMIT 9000  // Obergrenze, die die Weboberflaeche zulaesst
+#define LED_MAX_MILLIAMPS_DEFAULT 6500
+#define LED_MAX_MILLIAMPS_LIMIT 7500  // Obergrenze, die die Weboberflaeche zulaesst (10-A-Netzteil)
 
 // ---------------- Uhrzeit (Nachtmodus) ----------------
 // Zeitzone als POSIX-Text: Deutschland mit Sommerzeit. Die Uhrzeit kommt per NTP aus dem Internet.

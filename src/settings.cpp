@@ -5,6 +5,7 @@
 #include <nvs_flash.h>
 
 #include "config.h"
+#include "effects.h"
 #include "state.h"
 
 namespace {
@@ -20,7 +21,8 @@ CRGB unpackColor(uint32_t v) { return CRGB((v >> 16) & 0xFF, (v >> 8) & 0xFF, v 
 
 // Startpresets, bis in der Weboberflaeche eigene gespeichert werden
 static const char DEFAULT_PRESETS[] =
-    "[{\"name\":\"Abend\",\"s\":{\"on\":1,\"bri\":90,\"fx\":4,\"pal\":3,\"spd\":60,\"int\":128,\"c1\":\"#ff6a1a\",\"c2\":\"#5a1000\"}},"
+    "[{\"name\":\"Film\",\"s\":{\"on\":1,\"bri\":110,\"fx\":24,\"pal\":0,\"spd\":0,\"int\":255,\"c1\":\"#ffffff\",\"c2\":\"#ffffff\"}},"
+    "{\"name\":\"Abend\",\"s\":{\"on\":1,\"bri\":90,\"fx\":4,\"pal\":3,\"spd\":60,\"int\":128,\"c1\":\"#ff6a1a\",\"c2\":\"#5a1000\"}},"
     "{\"name\":\"Gaming\",\"s\":{\"on\":1,\"bri\":220,\"fx\":13,\"pal\":1,\"spd\":170,\"int\":120,\"c1\":\"#ff0080\",\"c2\":\"#00e0ff\"}},"
     "{\"name\":\"Nordlicht\",\"s\":{\"on\":1,\"bri\":150,\"fx\":16,\"pal\":2,\"spd\":60,\"int\":90,\"c1\":\"#00c060\",\"c2\":\"#7020c0\"}},"
     "{\"name\":\"Kerze\",\"s\":{\"on\":1,\"bri\":110,\"fx\":21,\"pal\":3,\"spd\":110,\"int\":120,\"c1\":\"#ff8a20\",\"c2\":\"#ff3000\"}},"
@@ -34,6 +36,7 @@ void begin(LedState &s) {
   s.on = prefs.getBool("on", s.on);
   s.brightness = prefs.getUChar("bri", s.brightness);
   s.effect = prefs.getUChar("fx", s.effect);
+  if (s.effect >= effects::COUNT) s.effect = effects::BIAS;
   s.fxOff = prefs.getUInt("fxOff", s.fxOff);
   s.palette = prefs.getUChar("pal", s.palette);
   s.speed = prefs.getUChar("spd", s.speed);

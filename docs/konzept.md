@@ -41,7 +41,7 @@ Der Splitter gibt das Signal an Ausgang 1 unverändert an den Fernseher (4K, HDR
 - Grabber mit **MS2130**-Chip (USB-3-Stecker, läuft auch an USB 2.0). Am Zero liefert er im Format YUYV bei kleiner Auflösung (z. B. 640 × 480 oder 720 × 480) 50 bis 60 Bilder pro Sekunde. Mehr braucht ein Ambilight nicht.
 - Der Zero 2 W hat nur **einen** Micro-USB-Datenanschluss (OTG). Dort steckt der Grabber über ein kurzes OTG-Kabel. Strom bekommt der Zero über die GPIO-Leiste aus dem gemeinsamen 5-V-Netzteil.
 - MJPEG vermeiden: Das Entpacken belastet den Zero stark. YUYV ist leichter.
-- HyperHDR schickt die Farben per WLAN (2,4 GHz) an das ESP32. Bei 240 LEDs sind das 720 Byte pro Bild, das ist für WLAN wenig.
+- HyperHDR schickt die Farben per WLAN (2,4 GHz) an das ESP32. Bei 240 LEDs sind das 720 Byte pro Bild, das ist für WLAN wenig. Zu beobachten: Der C6 hat nur einen Kern; bei viel WLAN-Verkehr können WS2812-Streifen am C6 vereinzelt flackern. Falls das auftritt, gibt es Abhilfen in FastLED (größere RMT-Puffer).
 
 Quelle zur Grabber-Wahl: [HyperHDR-Bauanleitung](https://hyperhdr.blogspot.com/2020/11/hyperhdr-prepare-for-building-buying_12.html).
 
@@ -61,7 +61,7 @@ Pegelwandler 74AHCT125 von 3,3 V auf 5 V für die Datenleitung, wie beim Stände
 ## Strom
 
 - **5 V / 10 A Tischnetzteil** (geschlossen, mit Hohlstecker). Kein offenes Schaltnetzteil hinter dem TV.
-- Strombegrenzung in der Firmware ab Werk 8000 mA. Vollweiß auf 240 LEDs bräuchte rechnerisch ca. 14 A; beim Bildsync liegt der Mittelwert weit darunter.
+- Strombegrenzung in der Firmware ab Werk 6500 mA, höchstens 7500 mA. Vollweiß auf 240 LEDs bräuchte je nach Streifen 11 bis 14 A; beim Bildsync liegt der Mittelwert weit darunter. Am fertigen Aufbau nachmessen.
 - Pi Zero 2 W mit Grabber braucht ca. 0,5 bis 0,8 A, das ESP32 ca. 0,2 A. Das ist in der Faustregel (85 % des Netzteilstroms minus Verbraucher) enthalten.
 - Einspeisung an drei Stellen und eine Sicherung: siehe [hardware/verdrahtung.md](hardware/verdrahtung.md).
 
@@ -78,3 +78,4 @@ Pegelwandler 74AHCT125 von 3,3 V auf 5 V für die Datenleitung, wie beim Stände
 1. Rückseite des S90H nachmessen: Wo endet der dünne Teil, wie dick ist er, wo sitzt der Fuß bzw. die Wandhalterung?
 2. Steht der TV auf dem Fuß oder hängt er an der Wand? Davon hängen Unterkante (Fuß) und Gehäusebefestigung (VESA) ab.
 3. Splitter- und Grabbermodell auswählen (Matthias bestellt selbst).
+4. Verhalten mit HyperHDR am echten Gerät testen: Was schickt HyperHDR bei „kein Signal“ (Schwarz oder nichts), und ändert der WLED-Treiber beim Start/Stopp Ein/Aus oder Helligkeit? Siehe [hyperhdr.md](hyperhdr.md).

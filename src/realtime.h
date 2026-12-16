@@ -1,7 +1,7 @@
 #pragma once
 #include <FastLED.h>
 
-// Echtzeit-Empfang vom PC (SignalRGB, OpenRGB, Hyperion, xLights ...).
+// Echtzeit-Empfang der Bilddaten (HyperHDR, Hyperion, PC-Programme).
 // Unterstuetzt werden drei verbreitete Netzwerkprotokolle
 //   - DDP          UDP-Port 4048
 //   - E1.31 (sACN) UDP-Port 5568, Unicast und Multicast, Universum REALTIME_E131_UNIVERSE
