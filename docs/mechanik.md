@@ -2,6 +2,14 @@
 
 > **Stand:** Alle Druckteile sind als parametrische Entwürfe fertig (Ordner `cad/`). Die Maße werden angepasst, sobald die Rückseite des S90H nachgemessen ist (siehe „Maße vom Fernseher“ unten).
 
+## Gesamtübersicht
+
+So sitzen die Teile auf der Rückseite (Ansicht von hinten, der LED-Anfang liegt hier unten rechts). Schwarz: LED-Profile, orange: Eckstücke, blau: Gehäuse, grün: Kabelclips. Die Lage des Gehäuses ist vorläufig.
+
+![Gesamtübersicht von hinten](bilder/uebersicht_von_hinten.png)
+
+![Gesamtübersicht schräg](bilder/uebersicht_schraeg.png)
+
 ## CAD-Dateien
 
 Die Teile liegen als SolidCraft-Befehlsskript (JSON) im Ordner `cad/`. So lassen sie sich mit Git vergleichen und mit anderen Maßen neu erzeugen.
@@ -12,6 +20,7 @@ Die Teile liegen als SolidCraft-Befehlsskript (JSON) im Ordner `cad/`. So lassen
 | `cad/eckstueck.json` | Eckstück | `A` Armlänge ab Kreuzung der Fußmitten (27,15 mm), `tief` Beginn der tieferen Kabelrinne |
 | `cad/steckstift.json` | Steckstift 3 × 3 × 16 mm | `tongue`, `stift` |
 | `cad/kabelclip.json` | Kabelclip | – |
+| `cad/uebersicht.json` | Gesamtübersicht: alle Teile auf der TV-Rückseite, Ansicht von hinten (der LED-Anfang liegt hier unten rechts). Nur zum Anschauen, nicht zum Drucken. | – |
 | `cad/gehaeuse.json` | Elektronikgehäuse (Unterteil und Deckel) | `dc_d` Bohrung Hohlbuchse, `boot_x`/`boot_y` und `led_x`/`led_y` Lage von BOOT-Taste und Status-LED, `boot_z` Höhe der BOOT-Taste über dem Innenboden, `insert_d` Loch für Einschmelzmutter |
 
 STL erzeugen geht in der SolidCraft-App (Skript ausführen, Parameter ändern, als STL exportieren) oder mit der SolidCraft-Kommandozeile `solidcraft-cli`, z. B. für die Seitenprofile:
