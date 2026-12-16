@@ -4,7 +4,7 @@ DIY-Ambilight für den Samsung **S90H 65"** (OLED, 2026). 240 LEDs hinten am Fer
 
 Halter für den LED-Streifen und das Gehäuse für die Elektronik sind zum Selbstdrucken (Anycubic Kobra S1, Konstruktion in SolidCraft).
 
-> **Stand:** Firmware und Konzept stehen. LED-Profil, Eckstück, Steckstift und Elektronikgehäuse sind entworfen (Ordner `cad/`), Einspeise-Clip und Kabelclips folgen (siehe [docs/mechanik.md](docs/mechanik.md)).
+> **Stand:** Firmware und Konzept stehen. Alle Druckteile sind als parametrische Entwürfe fertig (Ordner `cad/`). Feinschliff folgt, sobald der TV da ist (siehe [docs/mechanik.md](docs/mechanik.md)).
 
 ## So funktioniert es
 

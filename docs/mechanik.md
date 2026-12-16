@@ -1,6 +1,6 @@
 # Mechanik: Halter, Ecken, Gehäuse
 
-> **Stand:** LED-Profil, Eckstück, Steckstift und Elektronikgehäuse sind als parametrische Entwürfe fertig (Ordner `cad/`). Einspeise-Clip und Kabelclips folgen. Die Maße werden angepasst, sobald die Rückseite des S90H nachgemessen ist (siehe „Maße vom Fernseher“ unten).
+> **Stand:** Alle Druckteile sind als parametrische Entwürfe fertig (Ordner `cad/`). Die Maße werden angepasst, sobald die Rückseite des S90H nachgemessen ist (siehe „Maße vom Fernseher“ unten).
 
 ## CAD-Dateien
 
@@ -11,6 +11,7 @@ Die Teile liegen als SolidCraft-Befehlsskript (JSON) im Ordner `cad/`. So lassen
 | `cad/led_profil.json` | LED-Profil gerade | `L` Länge (oben/unten 216,667 mm, links/rechts 175 mm), `tongue` Einstecktiefe Stift, `gap` Spiel |
 | `cad/eckstueck.json` | Eckstück | `A` Armlänge ab Kreuzung der Fußmitten (27,15 mm), `tief` Beginn der tieferen Kabelrinne |
 | `cad/steckstift.json` | Steckstift 3 × 3 × 16 mm | `tongue`, `stift` |
+| `cad/kabelclip.json` | Kabelclip | – |
 | `cad/gehaeuse.json` | Elektronikgehäuse (Unterteil und Deckel) | `dc_d` Bohrung Hohlbuchse, `boot_x`/`boot_y` und `led_x`/`led_y` Lage von BOOT-Taste und Status-LED, `boot_z` Höhe der BOOT-Taste über dem Innenboden, `insert_d` Loch für Einschmelzmutter |
 
 STL erzeugen geht in der SolidCraft-App (Skript ausführen, Parameter ändern, als STL exportieren) oder mit der SolidCraft-Kommandozeile `solidcraft-cli`, z. B. für die Seitenprofile:
@@ -37,11 +38,10 @@ Druckrichtung: Profile, Ecken und Gehäuse-Unterteil liegen auf dem Boden (z = 0
 | **LED-Profil gerade** | 20 | Rinne 10,4 mm für den Streifen, um 45° nach außen gekippt; Fußfläche 20 mm breit für 19-mm-VHB; an beiden Enden eine Tasche für den Steckstift; oben/unten je 6 × 216,7 mm, links/rechts je 4 × 175 mm |
 | **Steckstift** | 24 | 3 × 3 × 16 mm, verbindet Profile und Eckstücke (Taschen mit 0,2 mm Spiel) |
 | **Eckstück** | 4 | gleiche Form für alle vier Ecken; Gehrung 45°, Arme je 27,15 mm ab Kreuzung der Fußmitten; Rinne zur Ecke hin 1 mm tiefer für die Lötbrücke |
-| **Einspeise-Clip** | 2 | Profil-Aufsatz mit Zugentlastung für 1,5-mm²-Leitungen (Anfang und Ecke oben rechts) |
 | **Elektronikgehäuse** Unterteil | 1 | außen 154 × 78 × 32 mm, Wand und Boden 2 mm. Dome 7 mm hoch, Ø 7 mm: vier für den Pi Zero 2 W (Lochbild 58 × 23 mm), vier für die Lochrasterplatine 70 × 50 mm (Lochbild 66 × 46 mm, nachmessen). Der Zero liegt mit der Buchsenkante vorne und der SD-Karte links. Öffnung vorne vor seiner Buchse „USB“ für den Grabber, Bohrung links für die Hohlbuchse, rechts vier Kabelschlitze (3 Einspeisungen, Daten). Lüftungsschlitze unten in der Rückwand und links. Zwei Säulen hinten für die Deckelschrauben. Hinter dem Zero Platz für die Wago-Klemmen, hinter der Platine für den Sicherungshalter. Ebener Boden für VHB. |
 | **Elektronikgehäuse** Deckel | 1 | steckt mit einem umlaufenden Rand (0,3 mm Spiel) im Unterteil und wird mit 2 Schrauben M2,5 × 8 gehalten. Führungsrohr für die BOOT-Taste, Loch für die Status-LED, Lüftungsschlitze. Zum Flashen per USB den Deckel abnehmen. |
 | **Stößel** | 1 | Ø 3 mm mit Bund, wird von innen in das Führungsrohr gesteckt und drückt die BOOT-Taste. Stehend drucken. |
-| **Kabelclip** | ca. 10 | für Einspeise- und HDMI-Leitungen, VHB |
+| **Kabelclip** | ca. 12 | Fuß 20 × 20 mm für VHB, Tunnel für einen Kabelbinder 2,5 mm. Hält Einspeise-, Daten- und HDMI-Leitungen; je einer direkt neben jeder Einspeisung dient als Zugentlastung. |
 
 ## Maße vom Fernseher (bitte nachmessen)
 
