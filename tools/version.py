@@ -1,3 +1,4 @@
+# (C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md
 # PlatformIO-Skript (pre): schreibt die Versionskennung nach include/fw_version.h.
 # FW_VERSION = letzter Git-Tag + Commit-Hash (git describe), z. B. "Prototyp_001-3-1a2b3c4":
 #   V1.0.0                   genau auf dem Tag gebaut

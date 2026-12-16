@@ -54,4 +54,4 @@ Ein dünner 5-V-Streifen verliert über die Länge Spannung. Ohne Einspeisung wi
 - Streifen-Daten: JST-SM 3-polig (Daten + GND als Bezug), so lässt sich das Gehäuse abnehmen.
 - Einspeisungen: JST-SM nimmt keine 1,5 mm² auf und ist nur für ca. 3 A gedacht. Strom deshalb über XT30-Stecker (bis 15 A) oder direkt in die Wago-Klemmen.
 - Ecken: kurze Litzen (0,5 mm² für Daten, 1,0 mm² für +5 V/GND) zwischen den Streifenstücken angelötet, unter dem Eckstück.
-- Im Gehäuse: Wago 221 als Verteiler, Lochrasterplatine für Pegelwandler, Diode, Kondensatoren.
+- Im Gehäuse: Wago 221 als Verteiler, Lochrasterplatine 70 × 50 mm mit dem ESP32 (auf Buchsenleisten), Pegelwandler, Diode und Kondensatoren.

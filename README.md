@@ -4,7 +4,7 @@ DIY-Ambilight für den Samsung **S90H 65"** (OLED, 2026). 240 LEDs hinten am Fer
 
 Halter für den LED-Streifen und das Gehäuse für die Elektronik sind zum Selbstdrucken (Anycubic Kobra S1, Konstruktion in SolidCraft).
 
-> **Stand:** Firmware und Konzept stehen. LED-Profil, Eckstück und Steckstift sind entworfen (Ordner `cad/`), das Gehäuse ist in Arbeit (siehe [docs/mechanik.md](docs/mechanik.md)).
+> **Stand:** Firmware und Konzept stehen. LED-Profil, Eckstück, Steckstift und Elektronikgehäuse sind entworfen (Ordner `cad/`), Einspeise-Clip und Kabelclips folgen (siehe [docs/mechanik.md](docs/mechanik.md)).
 
 ## So funktioniert es
 
@@ -92,4 +92,10 @@ Firmware und Weboberfläche sind aus meinem Projekt [ESP32-LED-Kopfhoererstaende
 
 ## Lizenz
 
-© 2026 Matthias Steis, CC BY-NC-SA 4.0. Details in [LICENSE.md](LICENSE.md), fremde Bibliotheken in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+© 2026 Matthias Steis, Lizenz [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). Das gilt für Firmware, Weboberfläche, Doku und die CAD-Dateien in `cad/` samt daraus erzeugten STL-Dateien.
+
+- **Nachbau erlaubt:** für dich selbst und andere nicht kommerzielle Zwecke, auch geändert.
+- **Keine gewerbliche Nutzung** ohne schriftliche Erlaubnis von Matthias Steis (z. B. kein Verkauf von Bausätzen, Druckteilen oder fertigen Geräten).
+- **Namensnennung** und Weitergabe nur unter derselben Lizenz.
+
+Details in [LICENSE.md](LICENSE.md), fremde Bibliotheken in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

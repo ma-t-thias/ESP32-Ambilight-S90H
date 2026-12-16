@@ -1,8 +1,10 @@
 #pragma once
 // Automatisch erzeugt aus web/index.html mit tools/web2h.py. Nicht von Hand aendern.
+// (C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md
 #include <Arduino.h>
 
 static const char INDEX_HTML[] PROGMEM = R"HTML(<!DOCTYPE html>
+<!-- (C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md -->
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">

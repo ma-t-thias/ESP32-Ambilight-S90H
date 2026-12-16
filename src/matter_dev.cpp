@@ -1,3 +1,4 @@
+// (C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md
 #include "matter_dev.h"
 
 // Matter belegt rund 600 KB Flash. Auf dem 8-MB-Board (env:esp32-c6-lcd) immer dabei,

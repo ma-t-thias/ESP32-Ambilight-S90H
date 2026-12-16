@@ -1,3 +1,4 @@
+// (C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md
 #pragma once
 // Zentrale Einstellungen der Firmware. Hier wird alles angepasst, was von der
 // Hardware abhaengt. WLAN-Zugangsdaten stehen NICHT hier: die gibt man beim

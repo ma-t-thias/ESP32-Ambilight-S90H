@@ -1,0 +1,1536 @@
+{
+ "_lizenz": "(C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md",
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dc_d",
+    "expression": "11 mm",
+    "comment": "Bohrung Einbau-Hohlbuchse (nachmessen)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_x",
+    "expression": "130 mm",
+    "comment": "BOOT-Taste ESP, x im Innenraum (nach Bestücken nachmessen)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_y",
+    "expression": "22 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "led_x",
+    "expression": "130 mm",
+    "comment": "Status-LED ESP (nachmessen)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "led_y",
+    "expression": "34 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_d",
+    "expression": "3.6 mm",
+    "comment": "Loch fuer Einschmelzmutter M2,5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_z",
+    "expression": "23 mm",
+    "comment": "Hoehe Oberkante BOOT-Taste ueber Innenboden (nachmessen)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 154,
+    "width": 78,
+    "height": 32,
+    "corner": [
+     -2,
+     -2,
+     -2
+    ],
+    "name": "Unterteil_Block",
+    "body_name": "Unterteil"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -2,
+      -2,
+      14
+     ],
+     [
+      152,
+      -2,
+      14
+     ],
+     [
+      152,
+      76,
+      14
+     ],
+     [
+      -2,
+      76,
+      14
+     ]
+    ],
+    "radius": 5,
+    "name": "Ecken_rund"
+   }
+  },
+  {
+   "command": "solid.shell",
+   "params": {
+    "faces": [
+     [
+      75,
+      37,
+      30
+     ]
+    ],
+    "thickness": 2,
+    "name": "Aushoehlen"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 7,
+    "base": [
+     6.5,
+     5,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 7,
+    "base": [
+     64.5,
+     5,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 7,
+    "base": [
+     6.5,
+     28,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 7,
+    "base": [
+     64.5,
+     28,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 7,
+    "base": [
+     76,
+     5,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 7,
+    "base": [
+     142,
+     5,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 7,
+    "base": [
+     76,
+     51,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 7,
+    "base": [
+     142,
+     51,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "insert_d",
+    "height": 6,
+    "base": [
+     6.5,
+     5,
+     1.01
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom1_Loch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "insert_d",
+    "height": 6,
+    "base": [
+     64.5,
+     5,
+     1.01
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom2_Loch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "insert_d",
+    "height": 6,
+    "base": [
+     6.5,
+     28,
+     1.01
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom3_Loch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "insert_d",
+    "height": 6,
+    "base": [
+     64.5,
+     28,
+     1.01
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom4_Loch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "insert_d",
+    "height": 6,
+    "base": [
+     76,
+     5,
+     1.01
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom5_Loch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "insert_d",
+    "height": 6,
+    "base": [
+     142,
+     5,
+     1.01
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom6_Loch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "insert_d",
+    "height": 6,
+    "base": [
+     76,
+     51,
+     1.01
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom7_Loch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "insert_d",
+    "height": 6,
+    "base": [
+     142,
+     51,
+     1.01
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Dom8_Loch"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 13,
+    "width": 4,
+    "height": 9,
+    "corner": [
+     37.9,
+     -3,
+     5
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "USB_Grabber"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dc_d",
+    "height": 4,
+    "base": [
+     -3,
+     55,
+     15
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Hohlbuchse"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4,
+    "width": 8,
+    "height": 13,
+    "corner": [
+     149,
+     8,
+     18
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Kabelschlitz1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4,
+    "width": 8,
+    "height": 13,
+    "corner": [
+     149,
+     24,
+     18
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Kabelschlitz2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4,
+    "width": 8,
+    "height": 13,
+    "corner": [
+     149,
+     40,
+     18
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Kabelschlitz3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4,
+    "width": 8,
+    "height": 13,
+    "corner": [
+     149,
+     56,
+     18
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Kabelschlitz4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 30,
+    "base": [
+     6,
+     68,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Saeule1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "insert_d",
+    "height": 7,
+    "base": [
+     6,
+     68,
+     24
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Saeule1_Loch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": 30,
+    "base": [
+     144,
+     68,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Saeule2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "insert_d",
+    "height": 7,
+    "base": [
+     144,
+     68,
+     24
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Saeule2_Loch"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     12.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     22.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     32.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     42.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     52.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     62.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     72.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten7"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     82.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten8"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     92.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten9"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     102.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten10"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     112.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten11"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     122.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten12"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 4,
+    "height": 8,
+    "corner": [
+     132.75,
+     73,
+     4
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_hinten13"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4,
+    "width": 2.5,
+    "height": 8,
+    "corner": [
+     -3,
+     8.75,
+     9
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_links1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4,
+    "width": 2.5,
+    "height": 8,
+    "corner": [
+     -3,
+     16.75,
+     9
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_links2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4,
+    "width": 2.5,
+    "height": 8,
+    "corner": [
+     -3,
+     24.75,
+     9
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_links3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4,
+    "width": 2.5,
+    "height": 8,
+    "corner": [
+     -3,
+     32.75,
+     9
+    ],
+    "operation": "cut",
+    "targets": [
+     "Unterteil"
+    ],
+    "name": "Zuluft_links4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 154,
+    "width": 78,
+    "height": 2,
+    "corner": [
+     -2,
+     -2,
+     30
+    ],
+    "name": "Deckel_Platte",
+    "body_name": "Deckel"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -2,
+      -2,
+      31
+     ],
+     [
+      152,
+      -2,
+      31
+     ],
+     [
+      152,
+      76,
+      31
+     ],
+     [
+      -2,
+      76,
+      31
+     ]
+    ],
+    "radius": 5,
+    "name": "Deckel_Ecken"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 149.4,
+    "width": 73.4,
+    "height": 4,
+    "corner": [
+     0.3,
+     0.3,
+     26
+    ],
+    "name": "Rand",
+    "body_name": "Deckel_Rand"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      0.3,
+      0.3,
+      28
+     ],
+     [
+      149.7,
+      0.3,
+      28
+     ],
+     [
+      149.7,
+      73.7,
+      28
+     ],
+     [
+      0.3,
+      73.7,
+      28
+     ]
+    ],
+    "radius": 2.7,
+    "name": "Rand_Ecken"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 146.4,
+    "width": 70.4,
+    "height": 6,
+    "corner": [
+     1.8,
+     1.8,
+     25
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel_Rand"
+    ],
+    "name": "Rand_innen"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Deckel",
+    "tools": [
+     "Deckel_Rand"
+    ],
+    "operation": "join",
+    "name": "Deckel_vereinen"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": "28 mm - boot_z",
+    "base": [
+     "boot_x",
+     "boot_y",
+     "boot_z + 2 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "BOOT_Rohr"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.6,
+    "height": 14,
+    "base": [
+     "boot_x",
+     "boot_y",
+     "boot_z + 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "BOOT_Loch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3,
+    "height": 4,
+    "base": [
+     "led_x",
+     "led_y",
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "LED_Loch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.9,
+    "height": 4,
+    "base": [
+     6,
+     68,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Deckel_Schraube1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.9,
+    "height": 4,
+    "base": [
+     144,
+     68,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Deckel_Schraube2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.0,
+    "height": "33 mm - boot_z - 0.5 mm",
+    "base": [
+     "boot_x",
+     "boot_y",
+     "boot_z + 0.5 mm"
+    ],
+    "name": "Stoessel_Schaft",
+    "body_name": "Stoessel"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "height": 1,
+    "base": [
+     "boot_x",
+     "boot_y",
+     "boot_z + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Stoessel"
+    ],
+    "name": "Stoessel_Bund"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 22,
+    "height": 4,
+    "corner": [
+     10.75,
+     6,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_Pi1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 22,
+    "height": 4,
+    "corner": [
+     18.75,
+     6,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_Pi2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 22,
+    "height": 4,
+    "corner": [
+     26.75,
+     6,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_Pi3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 22,
+    "height": 4,
+    "corner": [
+     34.75,
+     6,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_Pi4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 22,
+    "height": 4,
+    "corner": [
+     42.75,
+     6,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_Pi5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 22,
+    "height": 4,
+    "corner": [
+     50.75,
+     6,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_Pi6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 22,
+    "height": 4,
+    "corner": [
+     58.75,
+     6,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_Pi7"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     10.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     18.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     26.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     34.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     42.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     50.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     58.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten7"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     66.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten8"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     74.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten9"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     82.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten10"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     90.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten11"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     98.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten12"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     106.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten13"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     114.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten14"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     122.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten15"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     130.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten16"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 12,
+    "height": 4,
+    "corner": [
+     138.75,
+     58,
+     29
+    ],
+    "operation": "cut",
+    "targets": [
+     "Deckel"
+    ],
+    "name": "Luefter_hinten17"
+   }
+  }
+ ]
+}
