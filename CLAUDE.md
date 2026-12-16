@@ -34,7 +34,7 @@ Firmware und Weboberfläche stammen aus dem Schwesterprojekt `ma-t-thias/ESP32-L
 ## Hardware-Kurzfakten
 - LED-Daten GPIO2 → 74AHCT125 → 330 Ω → DIN. Status-LED GPIO8 (WS2812 auf dem Board). BOOT GPIO9.
 - 240 LEDs: links 42, oben 78, rechts 42, unten 78. Start von vorne gesehen unten links, im Uhrzeigersinn.
-- 5 V / 10 A Tischnetzteil, Sicherung 10 A, drei Einspeisungen, Stromgrenze ab Werk 8000 mA.
+- 5 V / 10 A Tischnetzteil, Sicherung 10 A, drei Einspeisungen, Stromgrenze ab Werk 6500 mA (max. 7500).
 - ESP-5V nur über Schottky 1N5819. Pi Zero 2 W über GPIO-Leiste Pin 2/6.
 - Partitionen wie beim Ständer: otadata 0xE000, fctry 0x9000, nvs 0x3D0000 nicht verschieben.
 
