@@ -44,4 +44,15 @@ Matthias bestellt selbst. Preise sind **ungeprüfte Richtwerte** (Dezember 2026)
 | 1 | Kühlkörper für den Pi Zero 2 W (selbstklebend) | HyperHDR läuft dauernd |
 | 20 | Kabelbinder 2,5 mm breit | Kabelclips und Zugentlastung im Gehäuse |
 
-Die genauen Druckteile und Mengen folgen mit der Konstruktion in [mechanik.md](mechanik.md).
+## Druckteile (PETG)
+
+| Anz. | Teil | Datei |
+|---|---|---|
+| 12 | LED-Profil 216,7 mm (oben und unten) | `cad/led_profil.json` |
+| 8 | LED-Profil 175 mm (links und rechts) | `cad/led_profil.json` mit `L = 175` |
+| 4 | Eckstück | `cad/eckstueck.json` |
+| 24 | Steckstift 3 × 3 × 16 mm | `cad/steckstift.json` |
+| 1 | Gehäuse-Unterteil, Deckel und Stößel | `cad/gehaeuse.json` |
+| ca. 12 | Kabelclip | `cad/kabelclip.json` |
+
+Details zu Maßen, Druck und Montage in [mechanik.md](mechanik.md).
