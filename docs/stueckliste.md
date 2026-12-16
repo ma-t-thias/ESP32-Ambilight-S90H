@@ -42,6 +42,6 @@ Matthias bestellt selbst. Preise sind **ungeprüfte Richtwerte** (Dezember 2026)
 | 8 | M2,5 × 6 Schrauben | Pi Zero 2 W und Lochrasterplatine |
 | 2 | M2,5 × 8 Schrauben | Gehäusedeckel |
 | 1 | Kühlkörper für den Pi Zero 2 W (selbstklebend) | HyperHDR läuft dauernd |
-| 10 | Kabelbinder 2,5 mm | |
+| 20 | Kabelbinder 2,5 mm breit | Kabelclips und Zugentlastung im Gehäuse |
 
 Die genauen Druckteile und Mengen folgen mit der Konstruktion in [mechanik.md](mechanik.md).
