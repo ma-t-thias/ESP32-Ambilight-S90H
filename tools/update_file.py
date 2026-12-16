@@ -1,3 +1,4 @@
+# (C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md
 # PlatformIO-Skript (post): Aufgabe "Update-Datei erzeugen" fuer das Web-Update.
 #   update/Ambilight_<Board>_<Tag>.bin   z. B. Ambilight_C6DK_V1.0.0.bin
 # Die Datei ist die normale firmware.bin aus .pio/build/<env>/, nur mit sprechendem Namen.

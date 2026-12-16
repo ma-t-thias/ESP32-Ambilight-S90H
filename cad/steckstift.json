@@ -1,7 +1,36 @@
 {
-"commands": [
-{"command": "parameters.add", "params": {"name": "tongue", "expression": "8 mm", "comment": "Einstecktiefe je Seite"}},
-{"command": "parameters.add", "params": {"name": "stift", "expression": "3 mm", "comment": "Querschnitt; Tasche ist stift + 2*gap"}},
-{"command": "solid.box", "params": {"length": "2*tongue", "width": "stift", "height": "stift", "corner": [0, 0, 0], "name": "Steckstift", "body_name": "Steckstift"}}
-]
+ "_lizenz": "(C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md",
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tongue",
+    "expression": "8 mm",
+    "comment": "Einstecktiefe je Seite"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stift",
+    "expression": "3 mm",
+    "comment": "Querschnitt; Tasche ist stift + 2*gap"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "2*tongue",
+    "width": "stift",
+    "height": "stift",
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "name": "Steckstift",
+    "body_name": "Steckstift"
+   }
+  }
+ ]
 }

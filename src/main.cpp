@@ -1,3 +1,4 @@
+// (C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md
 // ESP32-Ambilight fuer den Samsung S90H 65": WLAN-Steuerung fuer einen WS2812B-Streifen
 // hinten am Fernseher. Bilddaten kommen von HyperHDR (Raspberry Pi mit HDMI-Grabber) per
 // DDP oder WLED-UDP; ohne Bilddaten laufen eigene Effekte (ab Werk Hintergrundlicht).

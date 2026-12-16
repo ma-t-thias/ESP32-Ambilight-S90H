@@ -69,13 +69,13 @@ Pegelwandler 74AHCT125 von 3,3 V auf 5 V für die Datenleitung, wie beim Stände
 
 - **LED-Halter:** gedruckte Profilstücke, die den Streifen um 45° nach außen kippen, damit das Licht zur Wand und nicht nach hinten geht. Befestigt mit doppelseitigem Klebeband (3M VHB), weil es auf der Rückseite keine Schraubpunkte gibt. Stücke höchstens 240 mm lang (Druckbett 250 mm), gesteckt mit Schwalbenschwanz.
 - **Eckstücke** decken die Lötbrücken an den Ecken ab.
-- **Elektronikgehäuse** für ESP32, Pi Zero 2 W, Pegelwandler, Sicherung und Anschlüsse. Befestigung über die VESA-Gewinde (wenn frei) oder Klebeband. Loch für die BOOT-Taste und ein Lichtleiter für die Status-LED.
+- **Elektronikgehäuse** für ESP32, Pi Zero 2 W, Pegelwandler, Sicherung und Anschlüsse. Befestigung mit VHB-Klebeband. Führung für die BOOT-Taste und ein Loch für die Status-LED.
 - **Kabelclips** für Einspeise- und Datenleitungen.
 - CAD in SolidCraft, wie beim Kopfhörerständer. Gerundete Formen, einfarbig druckbar, PETG wegen der Wärme hinter dem TV.
 
 ## Offene Punkte
 
 1. Rückseite des S90H nachmessen: Wo endet der dünne Teil, wie dick ist er, wo sitzt der Fuß bzw. die Wandhalterung?
-2. Steht der TV auf dem Fuß oder hängt er an der Wand? Davon hängen Unterkante (Fuß) und Gehäusebefestigung (VESA) ab.
+2. Steht der TV auf dem Fuß oder hängt er an der Wand? Davon hängt die Unterkante ab (Fuß). Das Gehäuse klebt in beiden Fällen mit VHB.
 3. Splitter- und Grabbermodell auswählen (Matthias bestellt selbst).
 4. Verhalten mit HyperHDR am echten Gerät testen: Was schickt HyperHDR bei „kein Signal“ (Schwarz oder nichts), und ändert der WLED-Treiber beim Start/Stopp Ein/Aus oder Helligkeit? Siehe [hyperhdr.md](hyperhdr.md).
