@@ -2,7 +2,7 @@
 
 © 2026 Matthias Steis
 
-Dieses Projekt (Firmware, Weboberfläche, Dokumentation, Halter- und Gehäusedaten) steht unter der Lizenz
+Dieses Projekt (Firmware, Weboberfläche, Dokumentation, Halter- und Gehäusedaten in `cad/` samt daraus erzeugten STL-Dateien) steht unter der Lizenz
 **Creative Commons Namensnennung – Nicht kommerziell – Weitergabe unter gleichen Bedingungen 4.0 International (CC BY-NC-SA 4.0)**.
 
 Vollständiger Lizenztext: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.de

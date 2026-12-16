@@ -1,3 +1,4 @@
+// (C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md
 #include <Preferences.h>
 #include <WiFi.h>
 #include <bootloader_random.h>

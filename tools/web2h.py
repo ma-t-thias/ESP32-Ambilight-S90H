@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md
 """Packt web/index.html als INDEX_HTML in src/webui_index.h.
 
 Nach jeder Aenderung an web/index.html einmal ausfuehren:
@@ -16,6 +17,7 @@ out = root / "src" / "webui_index.h"
 out.write_text(
     "#pragma once\n"
     "// Automatisch erzeugt aus web/index.html mit tools/web2h.py. Nicht von Hand aendern.\n"
+    "// (C) 2026 Matthias Steis - CC BY-NC-SA 4.0 (Nachbau erlaubt, kommerzielle Nutzung nur mit Erlaubnis), siehe LICENSE.md\n"
     "#include <Arduino.h>\n\n"
     'static const char INDEX_HTML[] PROGMEM = R"HTML(' + html + ')HTML";\n',
     encoding="utf-8",
