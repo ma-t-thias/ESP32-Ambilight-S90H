@@ -26,6 +26,7 @@ Firmware und Weboberfläche stammen aus dem Schwesterprojekt `ma-t-thias/ESP32-L
 | `src/status.*` | Ersatz fürs Display: serieller Monitor, Status-LED (GPIO8), Update-Bestätigung per BOOT-Taste |
 | `web/index.html` | Weboberfläche → `python tools/web2h.py` erzeugt `src/webui_index.h` (beide committen) |
 | `docs/` | Konzept, Stückliste, Verdrahtung, LED-Layout, HyperHDR, Mechanik |
+| `cad/` | Druckteile als SolidCraft-Befehlsskript (JSON). SolidCraft speichert nur in Temp-Ordner, darum Skripte im Repo; STL per `solidcraft-cli run … --out` |
 
 ## Bauen
 - `pio run -e esp32-c6-devkit`.

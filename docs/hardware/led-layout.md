@@ -27,7 +27,7 @@ Hinten auf den Fernseher gesehen ist es spiegelverkehrt: Der Anfang liegt dann *
 | unten | 78 | 1300 mm | 1444,3 mm |
 | **gesamt** | **240** | **4000 mm** | |
 
-LED-Abstand 16,67 mm (60/m). Jede Seite ist ein eigenes Stück, an den Ecken mit kurzen Litzen verbunden (Lötbrücke unter dem Eckstück). Der Streifen sitzt ca. 45 mm von der Außenkante entfernt und endet je Seite ca. 25 mm vor der Ecke.
+LED-Abstand 16,67 mm (60/m). Jede Seite ist ein eigenes Stück, an den Ecken mit kurzen Litzen verbunden (Lötbrücke in der tieferen Rinne des Eckstücks). Die Mitte des Profil-Fußes sitzt links/rechts 45 mm und oben/unten ca. 38,75 mm von der Außenkante entfernt (der Streifen selbst liegt ca. 4,7 mm weiter außen). Jeder Streifen endet ca. 27 mm vor dem Kreuzungspunkt der Fußmitten; dort sitzt das Eckstück. So passt ein Eckstück für alle vier Ecken.
 
 Steht der TV auf dem Fuß und stört dieser die Unterkante, kann die untere Seite in der Mitte eine Lücke bekommen. Dann die LED-Zahl unten in `include/config.h` (`LEDS_BOTTOM`) anpassen und die Lücke in HyperHDR eintragen.
 
